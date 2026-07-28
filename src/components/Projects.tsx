@@ -5,20 +5,156 @@ import SectionWrapper from "./SectionWrapper";
 
 const projects = [
   {
-    title: "Women's Representation in Asian Parliaments (1945–2018)",
-    subtitle: "MTL5004 – Computer Programming | Data Analysis Project",
-    institution: "IIT Delhi",
-    date: "Oct 2025",
+    title: "Toll Receipt Extraction & Validation Pipeline",
+    subtitle: "Document Intelligence | Production System",
+    institution: "Professional Project",
+    date: "Jul 2026",
     description:
-      "End-to-end data analysis across 29 Asian countries over seven decades, uncovering policy-driven improvements in women's parliamentary representation.",
-    tech: ["Python", "Pandas", "Data Visualization", "EDA", "Trend Analysis"],
-    highlights: [
-      "Cleaned & integrated multi-source datasets for cross-country comparability",
-      "Identified long-term trends and regional leaders",
-      "Communicated insights through time-series & distribution visualizations",
+      "Production pipeline processing 33,000+ fleet driver toll reimbursement documents per month — extracting structured transaction data from FASTag bank statements (16+ format variants) and physical toll slip photos using PDF table extraction and Vision AI.",
+    tech: [
+      "Python",
+      "Google Gemini Vision API",
+      "Vertex AI Batch",
+      "pdfplumber",
+      "pdf2image",
+      "Pandas",
+      "TheFuzz",
+      "Pillow",
+      "JSONL Streaming",
     ],
-    link: "https://kanishkachahar.lovable.app/pdfs/Kanishka_women_in_parliament_project.pdf",
-    github: "https://github.com/kanishkachahar",
+    highlights: [
+      "Built 16+ document format parsers handling 8 different bank statement layouts with multi-page continuation logic",
+      "Integrated Gemini 3.1 Flash Lite for scanned/photo documents — 13,406 files processed with token-bucket rate limiting and exponential backoff",
+      "Crash-safe JSONL streaming architecture: pipeline resumes from exact point of interruption, no duplicate processing",
+      "4-tier toll plaza matching system: plaza code → exact name → compact name → fuzzy match (85% threshold) — mapped 99.98% of 638K transactions",
+      "Direction detection algorithm pairs single/return trips within 24-hour windows using sliding window logic",
+      "Vehicle cross-validation compares extracted VRNs against filename metadata for confidence scoring",
+      "Processing manifest with MD5-based change detection — only processes new/modified files on re-runs",
+      "Total output: 638,275 transactions extracted, 1,437 unique plazas identified, 7.3% flagged for human review",
+    ],
+    link: null,
+    github: "https://github.com/kanishkachahar/toll-receipts-extraction",
+  },
+  {
+    title: "Vehicle Feasibility Engine",
+    subtitle: "ML + LLM | Hackday Build (6.5 hours)",
+    institution: "Internal Hackday",
+    date: "Jun 2026",
+    description:
+      "Given any origin-destination pair in India, determines which of 11 truck types can realistically serve that route — using a 3-tier statistical model derived from 323K shipment records and 1.6M historical transactions, enhanced with Gemini reasoning.",
+    tech: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "PyArrow",
+      "Gemini 2.5 Flash",
+      "Streamlit",
+      "Plotly",
+      "Requests",
+    ],
+    highlights: [
+      "3-tier evaluation strategy: exact OD match (22% of routes) → similar route matching (±30% distance) → statistical p5-p95 distance profiling",
+      "Strict vehicle mapping: 60+ name variants → 11 standard types with zero-ambiguity rule (rejected 20% of data rather than guess)",
+      "Data-inferred city restrictions: detected 78 cities with truck bans from absence patterns in placement data (not LLM hallucinations)",
+      "Statistical distance bands derived from real data: each truck type gets a feasible range (p5–p95) and optimal range (p25–p75)",
+      "Gemini AI generates route-specific explanations without changing feasibility decisions — $0.57 total for 1,451 routes",
+      "Results: 97.3% recall, average 3.0 recommendations per route (tight, not all 11), 2.7s runtime for full test set",
+      "Built complete with Streamlit dashboard, validation pipeline, and knowledge base preprocessing in a single 6.5-hour session",
+    ],
+    link: null,
+    github: "https://github.com/kanishkachahar/vehicle-feasibility-engine",
+  },
+  {
+    title: "Toll Benchmarking & Enrichment",
+    subtitle: "Data Quality Engineering | Multi-Source Validation",
+    institution: "Professional Project",
+    date: "Jun–Jul 2026",
+    description:
+      "Cross-referencing a 6,500-plaza toll database against TollGuru, Google Places API, and 24,500 live FASTag charges to validate coordinates, detect missing plazas, correct pricing errors, and produce per-source accuracy metrics.",
+    tech: [
+      "Python",
+      "Requests",
+      "CSV/JSON (stdlib)",
+      "Haversine Geo-matching",
+      "SequenceMatcher",
+      "Google Places API",
+      "Leaflet.js",
+      "Mermaid Diagrams",
+    ],
+    highlights: [
+      "Pipeline 01: Route-level comparison across 59 OD pairs — greedy 1:1 spatial matching (300m radius), close-loop toll expansion, corridor width sweep (100/200m)",
+      "Pipeline 02: Google Places API validation of ~2,400 plazas by coordinate source (NHAI, OSM, IDFC, TollGuru) — classifies as VALIDATED, COORD_DRIFT, NAME_MISMATCH, or WRONG_LOCATION",
+      "Pipeline 03: FASTag EToll pricing analysis with smart price matching (single/return/CVD detection) and confidence scoring (HIGH/MEDIUM/LOW) based on transaction volume",
+      "Plaza detection recall: 90% at 200m corridor | EToll pricing accuracy: 73.6% exact match, 85.3% within ±5%",
+      "Automated discrepancy detection identifies DLV price corrections: HIGH-confidence EToll prices disagreeing >10% with stored values",
+      "Vehicle class mapping validated across 10 NPCI codes with 60-70% exact match rates against the master database",
+      "Interactive Leaflet maps for every analysis — route selector, colour-coded classifications, per-plaza popups with all metrics",
+      "All API responses cached (Google Places ~$103 one-time) — re-runs are free with no duplicate calls",
+    ],
+    link: null,
+    github:
+      "https://github.com/kanishkachahar/toll-benchmarking-and-enrichment",
+  },
+  {
+    title: "Toll Price Extraction from Rate Board Photos",
+    subtitle: "Computer Vision | Prompt Engineering",
+    institution: "Professional Project",
+    date: "Jul 2026",
+    description:
+      "Automated extraction of structured toll pricing data from 498 photographs of Indian highway toll rate boards — multilingual (6+ languages), varied quality, diverse layouts — using Gemini Vision API with carefully engineered prompts.",
+    tech: [
+      "Python",
+      "Google Gemini Vision API (genai SDK)",
+      "Pillow",
+      "python-dotenv",
+      "JSON Schema Validation",
+      "Prompt Engineering",
+    ],
+    highlights: [
+      "99.8% success rate (497/498 images) — handles Hindi, Telugu, Marathi, Gujarati, Kannada, Tamil boards",
+      "10KB engineered prompt with explicit multilingual mapping tables, layout pattern descriptions, and confidence-preserving null rules",
+      "Normalized output: 9 vehicle categories × 4 journey types per image, with strict null vs '0' semantics (unknown vs explicitly free)",
+      "Resume-capable pipeline: --resume flag skips completed images, safe to interrupt and restart",
+      "Total cost: $0.75 for 498 images using gemini-3.1-flash-lite ($0.0015/image) — 49 minutes processing",
+      "Exponential backoff retry strategy with early-abort (3 consecutive failures → stop, prevents wasting API quota)",
+      "Schema validation + normalization ensures every output has identical structure regardless of what the model returns",
+    ],
+    link: null,
+    github: "https://github.com/kanishkachahar/toll-price-extraction",
+  },
+  {
+    title: "Toll Pricing & Expressway Data System",
+    subtitle: "Data Pipeline | Multi-Source Integration",
+    institution: "Professional Project",
+    date: "Apr–Jun 2026",
+    description:
+      "Comprehensive toll pricing database for Indian expressways and highways — combines FASTag transaction data (224K records), NHAI official records, TollGuru API, OSM polylines, and Google Places into a unified master dataset with per-km pricing and interactive review tools.",
+    tech: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Requests",
+      "Folium",
+      "OpenStreetMap API",
+      "OSRM",
+      "Google Places API",
+      "Google Directions API",
+      "Gemini AI",
+      "Flask",
+      "osmium",
+    ],
+    highlights: [
+      "Unified 4,458-plaza master dataset merging 6 independent sources with source-priority resolution (NHAI > IDFC > TollGuru > OSM)",
+      "OSM expressway polyline extraction: graph-based single-carriageway chaining for 27 expressways — avoids ramps and parallel roads",
+      "Rate-per-km computation for both flat tolls (NHAI tollable length) and closed-loop tolls (API road distance between entry-exit pairs)",
+      "Identified 196 toll plazas in FASTag data that are NOT in the official NHAI database — discovered via transaction pattern analysis",
+      "Interactive Flask + Leaflet review tool: map-based pricing type classification (flat/close_loop/remove) with backend persistence",
+      "Google Places discovery: searches 'toll plaza' every 15km along expressway polylines, deduplicates within 300m of known plazas",
+      "Gemini AI validation for ambiguous name matches between sources — handles spelling variations and regional language differences",
+      "Entry-exit identification for closed-loop expressways using FASTag transaction sequences and amount pattern recognition",
+    ],
+    link: null,
+    github: "https://github.com/kanishkachahar/tolls",
   },
 ];
 
@@ -34,7 +170,7 @@ export default function Projects() {
         >
           <p className="section-heading">// projects</p>
           <h2 className="text-3xl md:text-4xl font-bold heading-text mb-12">
-            Featured Work
+            Projects
           </h2>
         </motion.div>
 
@@ -45,7 +181,7 @@ export default function Projects() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.2 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
               className="glass-card p-6 md:p-8 hover:border-accent/30 transition-all duration-300 group"
             >
               <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
@@ -67,7 +203,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-text-muted hover:text-accent transition-colors"
-                      aria-label="View project PDF"
+                      aria-label="View project"
                     >
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
