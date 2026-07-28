@@ -7,7 +7,7 @@ const projects = [
   {
     title: "Toll Receipt Extraction & Validation Pipeline",
     subtitle: "Document Intelligence | Production System",
-    institution: "Internship @ Delhivery",
+    institution: "Professional Project",
     date: "Jun 2026",
     description:
       "Production pipeline processing 33,000+ fleet driver toll reimbursement documents per month — extracting structured transaction data from FASTag bank statements (16+ format variants) and physical toll slip photos using PDF table extraction and Vision AI.",
@@ -129,7 +129,7 @@ const projects = [
   {
     title: "Toll Pricing & Expressway Data System",
     subtitle: "Data Pipeline | Multi-Source Integration | EDA",
-    institution: "Internship @ Delhivery",
+    institution: "Professional Project",
     date: "May 2026",
     description:
       "Comprehensive toll pricing database for Indian expressways and highways — combines FASTag transaction data (224K records), NHAI official records, TollGuru API, OSM polylines, and Google Places into a unified master dataset with per-km pricing, EDA, and interactive review tools.",
