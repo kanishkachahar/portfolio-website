@@ -38,7 +38,7 @@ const projects = [
   },
   {
     title: "Vehicle Feasibility Engine",
-    subtitle: "ML + LLM | Hackday Build (6.5 hours) | Best Approach Award",
+    subtitle: "ML + LLM | Hackday Build (8 hours) | Best Approach Award",
     institution: "Internal Hackday",
     date: "Jun 2026",
     description:
