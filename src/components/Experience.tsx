@@ -18,12 +18,15 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    role: "Intern – Data Services",
+    role: "Intern – Data Services (Maps & Toll Systems)",
     company: "Delhivery Limited, Gurgaon",
     period: "May 2026 – Jul 2026",
     points: [
-      "Working on data services at one of India's largest logistics companies",
-      "Applying data analysis and problem-solving skills in a fast-paced operational environment",
+      "Built India's most comprehensive toll plaza master database — 6,500+ plazas with validated lat/longs, per-category pricing (8 vehicle types × 4 journey types), expressway metadata, and source provenance tracking across 35+ columns",
+      "Designed to power freight index price prediction, toll-aware route optimization, and a public-facing website where users can look up toll prices or plan journeys with cost estimates",
+      "Engineered 5 interconnected pipelines feeding the master DB: FASTag document extraction (638K transactions) → pricing validation → Google Places coordinate verification → coverage gap detection → confidence scoring",
+      "Built a production document intelligence system (33K docs/month, 16 formats, Vision AI) and a computer vision pipeline for toll rate boards (6+ languages, 99.8% accuracy) — both serve as pricing data sources",
+      "Recognized as 'Best Approach' in internal hackday: vehicle feasibility engine with 97.3% recall using 323K shipment records + Gemini reasoning — built end-to-end in 6.5 hours",
     ],
   },
   {

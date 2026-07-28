@@ -70,10 +70,10 @@ export default function Hero() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
             <a
-              href="#publications"
+              href="#projects"
               className="px-6 py-3 bg-accent text-background font-semibold rounded-lg hover:bg-accent-dim transition-all duration-300 text-center"
             >
-              View Publications
+              View Projects
             </a>
             <a
               href="#contact"

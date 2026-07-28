@@ -7,8 +7,8 @@ const projects = [
   {
     title: "Toll Receipt Extraction & Validation Pipeline",
     subtitle: "Document Intelligence | Production System",
-    institution: "Professional Project",
-    date: "Jul 2026",
+    institution: "Internship @ Delhivery",
+    date: "Jun 2026",
     description:
       "Production pipeline processing 33,000+ fleet driver toll reimbursement documents per month — extracting structured transaction data from FASTag bank statements (16+ format variants) and physical toll slip photos using PDF table extraction and Vision AI.",
     tech: [
@@ -38,7 +38,7 @@ const projects = [
   },
   {
     title: "Vehicle Feasibility Engine",
-    subtitle: "ML + LLM | Hackday Build (6.5 hours)",
+    subtitle: "ML + LLM | Hackday Build (6.5 hours) | Best Approach Award",
     institution: "Internal Hackday",
     date: "Jun 2026",
     description:
@@ -129,8 +129,8 @@ const projects = [
   {
     title: "Toll Pricing & Expressway Data System",
     subtitle: "Data Pipeline | Multi-Source Integration | EDA",
-    institution: "Professional Project",
-    date: "Apr–Jun 2026",
+    institution: "Internship @ Delhivery",
+    date: "May 2026",
     description:
       "Comprehensive toll pricing database for Indian expressways and highways — combines FASTag transaction data (224K records), NHAI official records, TollGuru API, OSM polylines, and Google Places into a unified master dataset with per-km pricing, EDA, and interactive review tools.",
     tech: [
@@ -175,9 +175,14 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
         >
           <p className="section-heading">// projects</p>
-          <h2 className="text-3xl md:text-4xl font-bold heading-text mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold heading-text mb-4">
             Projects
           </h2>
+          <p className="text-text-muted mb-12 max-w-3xl">
+            Built during my internship at India&apos;s largest logistics company — 5 interconnected data pipelines
+            that produce a production-grade toll plaza master database (6,500+ plazas, validated coordinates, pricing for 8 vehicle categories).
+            Designed to power freight index price prediction, toll-aware route optimization, and a public-facing website where users can look up toll prices for any journey or plan routes with toll cost estimates.
+          </p>
         </motion.div>
 
         <div className="space-y-8">

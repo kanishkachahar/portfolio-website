@@ -28,17 +28,21 @@ const toolCategories = [
   },
   {
     title: "Libraries & Frameworks",
-    items: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Scikit-learn", "SPSS"],
+    items: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Scikit-learn", "pdfplumber", "Folium", "Flask", "Streamlit"],
+  },
+  {
+    title: "APIs & Cloud",
+    items: ["Google Gemini API", "Google Places API", "Vertex AI", "OpenStreetMap API", "OSRM"],
   },
   {
     title: "Data Skills",
     items: [
-      "Data Cleaning",
       "EDA",
-      "Time-Series Analysis",
+      "Data Cleaning",
+      "Pipeline Engineering",
       "Statistical Modeling",
-      "Trend Analysis",
-      "Data Visualization",
+      "Geospatial Analysis",
+      "Document Parsing",
     ],
   },
   {
